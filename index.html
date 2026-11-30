@@ -141,7 +141,7 @@
                         <span id="stage-display" class="text-xs md:text-sm font-bold text-amber-300">ステージ 1 (1/10問)</span>
                         <div class="flex items-baseline gap-1">
                             <span class="text-xs text-gray-300">残り</span>
-                            <span id="timer" class="text-4xl md:text-5xl font-black text-yellow-300 text-shadow">5</span>
+                            <span id="timer" class="text-4xl md:text-5xl font-black text-yellow-300 text-shadow">3</span>
                             <span class="text-xs text-gray-300">秒</span>
                         </div>
                     </div>
@@ -790,7 +790,7 @@
         let bgmInterval = null;
         let isMuted = false;
         let timerId = null;
-        let timeLeft = 5;
+        let timeLeft = 3;
         let gameOverCount = 0; // ゲームオーバー回数（1回目は無料復活、2回目以降は1000円復活）
         let playerName = '';
         let pitfallAppearCount = 0; // 落とし穴出現回数（10回に1回モグラ出現）
@@ -1972,7 +1972,7 @@
                 clearInterval(timerId);
                 timerId = null;
             }
-            timeLeft = 5;
+            timeLeft = 3;
             timerDisplay.textContent = timeLeft;
             timerDisplay.classList.remove('text-red-500');
             timerDisplay.classList.add('text-yellow-300');
@@ -1988,8 +1988,6 @@
                 timerDisplay.textContent = Math.max(0, timeLeft);
 
                 if (timeLeft <= 3 && timeLeft > 0) {
-                    timerDisplay.classList.remove('text-yellow-300');
-                    timerDisplay.classList.add('text-red-500');
                     playSound('tick');
                 }
 
